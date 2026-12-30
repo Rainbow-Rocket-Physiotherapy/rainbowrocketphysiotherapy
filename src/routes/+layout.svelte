@@ -126,7 +126,16 @@
 
 <svelte:window on:scroll={updateElementsInView} />
 
-<MetaTags {...metaTags} />
+{#if path === '/'}
+	<MetaTags
+		title="Specialist Physiotherapy in East Sussex"
+		titleTemplate="%s | Rainbow Rocket Physiotherapy"
+		description="We specialise in providing high quality physiotherapy services for children of all ages up to young adults. Cerebral Palsy, Developmental Delay, Congenital conditions, Downs Syndrome, Hypoxic Ischemic Encephalopathy, Torticollis, Erbs Palsy, Balance and Co-ordination difficulties, Birth injuries, Abnormal gait patterns, Plagiocephaly, Joint and muscle pain, Hypermobility, Musculoskeletal pain, Juvenile Idiopathic Arthritis, Muscle imbalance, Muscle weakness."
+		canonical="https://www.rainbowrocketphysiotherapy.co.uk/"
+	/>
+{:else}
+	<MetaTags {...metaTags} />
+{/if}
 <OnMount>
 	<div class="relative">
 		<div class="sticky top-0 z-10 max-w-full bg-white shadow-md md:relative md:shadow-none">
